@@ -5,10 +5,21 @@ npx playwright install chromium   # first time only, downloads a browser
 npm test
 ```
 
-`test/smoke.mjs` drives a **real headless Chromium** against the built `file://dist/index.html` —
-not a jsdom simulation — because a good chunk of what needs testing (File System Access API
-availability, `file://` origin behaviour, actual save-dialog interception) only shows up against a
-real browser engine. Around 29 assertions across roughly two dozen scenarios.
+`npm test` runs two suites, both driving a **real headless Chromium** — not a jsdom simulation —
+because a good chunk of what needs testing (File System Access API availability, `file://` origin
+behaviour, actual save-dialog interception) only shows up against a real browser engine.
+
+- **`test/smoke.mjs`** — the single-entity path, against the already-built `dist/index.html`.
+  Around 29 assertions across roughly two dozen scenarios.
+- **`test/multi-entity.mjs`** — the `ENTITIES`/reference-field path (see
+  [Building Your Own Tool](Building-Your-Own-Tool#multiple-entities-and-relationships)). It builds
+  `examples/suppliers-certificates.domain.js` into its own `dist-multi-entity/` — swapping
+  `src/domain.js` for the duration of that one build only, restored immediately after in a
+  `finally` block regardless of outcome — then exercises the entity switcher, the reference
+  dropdown in the edit form, the resolved-title chip and click-to-navigate in the table, the delete
+  guard against a still-referenced record, CSV export resolving a reference to a name instead of a
+  raw id, and an AI-proposed action that creates a record in one entity by naming a related record
+  in another by its title text rather than its id.
 
 ## What gets exercised
 

@@ -63,6 +63,81 @@ Notes on the less obvious fields:
 register instead of action items) — copy it over `src/domain.js` and rebuild to watch the entire
 app change: different columns, different filters, different enum values, different seed data.
 
+## Multiple entities and relationships
+
+Most tools need only one record type — stick with the single `SCHEMA` export above. Reach for this
+only once there are genuinely two or more kinds of records that reference each other: suppliers and
+their certificates, projects and their tasks, customers and their orders.
+
+Export `ENTITIES` instead of `SCHEMA` — one entry per record type, each shaped like the
+single-entity exports above but nested under a key:
+
+```js
+export const ENTITIES = {
+  suppliers: {
+    schema: { idField: 'id', singular: 'supplier', plural: 'suppliers', titleField: 'name', /* … */ },
+    uid: () => 'S-' + /* … */,
+    emptyRecord: () => ({ /* … */ }),
+    seed: () => [ /* … */ ],
+    isDone: () => false,
+    isOverdue: () => false,
+  },
+  certificates: {
+    schema: {
+      idField: 'id', singular: 'certificate', plural: 'certificates', titleField: 'title',
+      fields: [
+        { key: 'title', label: 'Title', type: 'text', required: true },
+        { key: 'supplierId', label: 'Supplier', type: 'reference', entity: 'suppliers', required: true },
+        // …
+      ],
+    },
+    uid: () => 'C-' + /* … */,
+    emptyRecord: () => ({ /* … */ }),
+    seed: () => [ /* … */ ],
+    isDone: () => false,
+    isOverdue: (r) => r.expiry && r.expiry < today,
+  },
+}
+export const formatDate = (s) => /* … */   // one shared export, same as the single-entity shape
+```
+
+### The `reference` field type
+
+A field with `type: 'reference'` and `entity: '<key>'` points at another entity:
+
+- **In the edit form**, it renders as a dropdown of the target entity's records, showing each
+  option's `titleField` (a supplier's name, not its id) while storing the id.
+- **In the table**, it renders as a clickable chip resolving to the referenced record's title.
+  Clicking it switches to that entity's tab and opens the record — a lightweight way to move
+  between related records without a dedicated detail-page concept.
+- **Deleting a record that's still referenced is blocked.** The error names exactly which records
+  reference it, so you can either reassign or delete those first.
+- **The AI assistant is reference-aware.** Its instructions describe every entity and how they
+  connect, and when it proposes an action touching a reference field, it can name the target either
+  by id or by the target record's title text — `matchReference()` in `src/lib/actions.js` resolves
+  either, the same tolerant matching already used for enum values.
+
+### What changes in the UI once there's more than one entity
+
+A row of tabs appears above the list (hidden entirely for single-entity tools, so nothing changes
+visually for the common case). Switching tabs resets the search box, filters and sort — they're
+per-schema, and carrying them over between entities with different fields wouldn't mean anything.
+
+### What doesn't change
+
+CSV export, JSON export/import, encryption, branding, and the
+[interface language toggle](Interface-Languages) all already understand this shape — nothing about
+them needs adjusting for a multi-entity `domain.js`. CSV export resolves reference fields to the
+target's title rather than exporting a raw id, since a spreadsheet of internal ids isn't useful to
+anyone.
+
+### A complete worked example
+
+`examples/suppliers-certificates.domain.js` is a full, working two-entity domain — five suppliers,
+nine certificates, one relationship. Copy it over `src/domain.js` and rebuild to see the entity
+tabs, the reference dropdown and the clickable chips in action. `test/multi-entity.mjs` is the
+automated version of the same walkthrough — see [Testing](Testing).
+
 ## The five questions to ask before writing a domain
 
 If you're an AI assistant (or a human) doing this for someone else, don't guess — ask, in one

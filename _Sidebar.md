@@ -1,18 +1,18 @@
-**[Home](Home)**
+**[Home — build with an AI agent](Home)**
 
-**Get going**
+**Once you're building**
 - [Getting Started](Getting-Started)
 - [Building Your Own Tool](Building-Your-Own-Tool)
 
 **Reference**
-- [Architecture](Architecture)
 - [AI Assistant](AI-Assistant)
 - [Interface Languages](Interface-Languages)
 - [Branding](Branding)
 - [Security and Encryption](Security-and-Encryption)
-- [Testing](Testing)
+- [Architecture](Architecture)
 
-**More**
+**Developing openToolbox itself** *(lower priority)*
+- [Testing](Testing)
 - [Limits and Troubleshooting](Limits-and-Troubleshooting)
 - [Contributing](Contributing)
 

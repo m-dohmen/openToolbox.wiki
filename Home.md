@@ -119,10 +119,14 @@ awkwardly bending a table-and-filters UI into something it was never meant to be
   list and the reasoning behind each one.
 - **It ends with a real deliverable** — one `dist/index.html`, self-contained, that opens by
   double-click with no server and no install.
+- **Your actual data doesn't go through the agent.** The finished file imports CSV itself, with a
+  column-mapping step — so the agent builds the shape, and you load the real records afterwards.
+  See [Getting Data In](Getting-Data-In).
 
 ## Want to go deeper?
 
 - [Building Your Own Tool](Building-Your-Own-Tool) — the full `SCHEMA` shape, reference-style
+- [Getting Data In](Getting-Data-In) — CSV import with column mapping, and the alternatives
 - [Getting Started](Getting-Started) — clone/build/run it yourself, try the core loop by hand
 - [AI Assistant](AI-Assistant) — how the optional chat/proposal feature works, if you turn it on
 - [Interface Languages](Interface-Languages) — the English/German toggle, adding a third language

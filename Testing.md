@@ -10,7 +10,7 @@ because a good chunk of what needs testing (File System Access API availability,
 behaviour, actual save-dialog interception) only shows up against a real browser engine.
 
 - **`test/smoke.mjs`** — the single-entity path, against the already-built `dist/index.html`.
-  Around 29 assertions across roughly two dozen scenarios.
+  Around 35 assertions across roughly two dozen scenarios.
 - **`test/multi-entity.mjs`** — the `ENTITIES`/reference-field path (see
   [Building Your Own Tool](Building-Your-Own-Tool#multiple-entities-and-relationships)). It builds
   `examples/suppliers-certificates.domain.js` into its own `dist-multi-entity/` — swapping
@@ -53,8 +53,14 @@ behaviour, actual save-dialog interception) only shows up against a real browser
 - **Branding**: a colour change actually reaches the CSS custom property, and — the important one —
   uploading a logo containing a `<script>` tag and an `onclick` handler results in **neither**
   surviving in the DOM, while the logo still renders in at least two of its four placements.
-- Screenshots at several points (light, dark, settings, drawer, mobile viewport) for a quick visual
-  spot-check, saved to `test/.out/` (gitignored).
+- **CSV import** ([Getting Data In](Getting-Data-In)) against a fixture the test writes itself,
+  containing on purpose: a German column heading the automatic mapping *cannot* match (asserting it
+  stays unassigned, then assigning it by hand), a row with no title, an unknown enum value and a
+  date in the wrong format. Asserts that exactly the four valid rows land, that all three
+  objections are named with their line numbers, and that the hand-assigned column actually arrives
+  in the imported record.
+- Screenshots at several points (light, dark, settings, drawer, mobile viewport, CSV mapping and
+  result) for a quick visual spot-check, saved to `test/.out/` (gitignored).
 
 ## What this catches that a unit test wouldn't
 

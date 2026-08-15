@@ -3,6 +3,7 @@
 **Once you're building**
 - [Getting Started](Getting-Started)
 - [Building Your Own Tool](Building-Your-Own-Tool)
+- [Getting Data In](Getting-Data-In)
 
 **Reference**
 - [AI Assistant](AI-Assistant)

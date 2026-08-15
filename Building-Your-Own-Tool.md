@@ -167,6 +167,13 @@ nine certificates, one relationship. Copy it over `src/domain.js` and rebuild to
 tabs, the reference dropdown and the clickable chips in action. `test/multi-entity.mjs` is the
 automated version of the same walkthrough — see [Testing](Testing).
 
+## Showing the data, not just listing it
+
+A `DASHBOARD` export adds a second view with stat, bar and donut tiles, drawn without a charting
+library and coloured from the tool's own accent. Optional — leave it out and the view does not
+exist. Both views print to a usable PDF. See
+[Dashboards and Printing](Dashboards-and-Printing).
+
 ## The five questions to ask before writing a domain
 
 If you're an AI assistant (or a human) doing this for someone else, don't guess — ask, in one

@@ -4,6 +4,7 @@
 - [Getting Started](Getting-Started)
 - [Building Your Own Tool](Building-Your-Own-Tool)
 - [Getting Data In](Getting-Data-In)
+- [Dashboards and Printing](Dashboards-and-Printing)
 
 **Reference**
 - [AI Assistant](AI-Assistant)

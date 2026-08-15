@@ -10,7 +10,7 @@ because a good chunk of what needs testing (File System Access API availability,
 behaviour, actual save-dialog interception) only shows up against a real browser engine.
 
 - **`test/smoke.mjs`** — the single-entity path, against the already-built `dist/index.html`.
-  Around 45 assertions across roughly two dozen scenarios.
+  Around 55 assertions across roughly two dozen scenarios.
 - **`test/multi-entity.mjs`** — the `ENTITIES`/reference-field path (see
   [Building Your Own Tool](Building-Your-Own-Tool#multiple-entities-and-relationships)). It builds
   `examples/suppliers-certificates.domain.js` into its own `dist-multi-entity/` — swapping
@@ -57,6 +57,12 @@ behaviour, actual save-dialog interception) only shows up against a real browser
   closed ones), that sorting on it is numeric rather than lexicographic, that the form shows it as
   a read-only `<output>` instead of an input — and the load-bearing one, that a *saved* file
   contains no trace of the computed field's key anywhere in its data block.
+- **The dashboard** ([Dashboards and Printing](Dashboards-and-Printing)): that the declared tiles
+  render, that the stat tiles agree with the sidebar's own counts (the two are computed by different
+  code paths, so a disagreement means one of them is wrong), that the donut's centre total equals the
+  sum of its legend, and that the category shade run actually reverses direction in dark mode.
+- **The print stylesheet**, via Playwright's print media emulation: asserting that the file bar,
+  sidebar, search row, watermark and buttons all compute to `display: none` while the table does not.
 - **CSV import** ([Getting Data In](Getting-Data-In)) against a fixture the test writes itself,
   containing on purpose: a German column heading the automatic mapping *cannot* match (asserting it
   stays unassigned, then assigning it by hand), a row with no title, an unknown enum value and a

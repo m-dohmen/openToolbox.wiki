@@ -132,6 +132,7 @@ ship it off by default: [the usage counter](Security-and-Encryption#the-usage-co
 
 - [Building Your Own Tool](Building-Your-Own-Tool) — the full `SCHEMA` shape, reference-style
 - [Getting Data In](Getting-Data-In) — CSV import with column mapping, and the alternatives
+- [Dashboards and Printing](Dashboards-and-Printing) — tiles over the data, and the PDF that ends up in the appendix
 - [Getting Started](Getting-Started) — clone/build/run it yourself, try the core loop by hand
 - [AI Assistant](AI-Assistant) — how the optional chat/proposal feature works, if you turn it on
 - [Interface Languages](Interface-Languages) — the English/German toggle, adding a third language

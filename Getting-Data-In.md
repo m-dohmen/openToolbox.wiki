@@ -9,6 +9,8 @@ A tool with no data in it is a demo. This page covers the three ways real record
 This is the normal path for consultants: the data already exists as an Excel or system export, and
 nobody should retype it.
 
+![CSV import with column mapping](https://raw.githubusercontent.com/m-dohmen/openToolbox/main/docs/screenshots/csv-import.png)
+
 ### What happens
 
 1. **Pick a file.** Separator (`;`, `,` or tab), quoting and a leading BOM are detected from the

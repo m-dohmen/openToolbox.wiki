@@ -130,6 +130,8 @@ export const ENTITIES = {
 export const formatDate = (s) => /* … */   // one shared export, same as the single-entity shape
 ```
 
+![A record with a reference field and a calculated field](https://raw.githubusercontent.com/m-dohmen/openToolbox/main/docs/screenshots/record.png)
+
 ### The `reference` field type
 
 A field with `type: 'reference'` and `entity: '<key>'` points at another entity:

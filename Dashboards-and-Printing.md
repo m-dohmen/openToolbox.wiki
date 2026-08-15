@@ -23,6 +23,8 @@ export const DASHBOARD = {
 
 A **List / Dashboard** switch appears at the top right, next to the entity tabs if there are any.
 
+![The dashboard](https://raw.githubusercontent.com/m-dohmen/openToolbox/main/docs/screenshots/dashboard.png)
+
 ### Tile types
 
 | Type | Shows | Needs |
@@ -68,6 +70,8 @@ shades. Two consequences worth knowing:
 
 Semantic colours (the red used for overdue, the green for done) are deliberately *not* used for
 categories: a neutral category tinted red reads as a warning it isn't.
+
+![The same dashboard in dark mode](https://raw.githubusercontent.com/m-dohmen/openToolbox/main/docs/screenshots/dashboard-dark.png)
 
 ### What a tile counts
 

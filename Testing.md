@@ -10,7 +10,7 @@ because a good chunk of what needs testing (File System Access API availability,
 behaviour, actual save-dialog interception) only shows up against a real browser engine.
 
 - **`test/smoke.mjs`** — the single-entity path, against the already-built `dist/index.html`.
-  Around 55 assertions across roughly two dozen scenarios.
+  Around 65 assertions across roughly two dozen scenarios.
 - **`test/multi-entity.mjs`** — the `ENTITIES`/reference-field path (see
   [Building Your Own Tool](Building-Your-Own-Tool#multiple-entities-and-relationships)). It builds
   `examples/suppliers-certificates.domain.js` into its own `dist-multi-entity/` — swapping
@@ -74,6 +74,10 @@ behaviour, actual save-dialog interception) only shows up against a real browser
   the file name is *not* in the URL), pointed at a different endpoint and saved (the new endpoint
   travels with the file), and switched off and saved — where the assertion is that the reopened
   file makes zero outbound requests of any kind, not merely zero counting requests.
+- **Example prompts, versions and the change log**
+  ([details](Example-Prompts-Versions-and-Change-Log)): that the hint boxes render and disappear
+  when the setting is switched off, that a version reaches both the header badge and the saved file
+  name, and that one log entry per save lands *inside* the payload with the note that was typed.
 - Screenshots at several points (light, dark, settings, drawer, mobile viewport, CSV mapping and
   result) for a quick visual spot-check, saved to `test/.out/` (gitignored).
 

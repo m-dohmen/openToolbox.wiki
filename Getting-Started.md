@@ -13,12 +13,19 @@ Open `dist/index.html` in a browser. That's the whole thing — no dev server, n
 port to remember. The build takes well under a second and produces a single ~90–120 KB file
 (size varies a bit with which features — logo, translations — end up inlined).
 
+## Or skip the build and just look
+
+[The live demo](https://m-dohmen.github.io/openToolbox/demo/) is a full build of
+`examples/portfolio.domain.js`, published from `main`. Everything below works the same way in it.
+
 ## What you'll see
 
 The shipped example is an **action items tracker** (audits, approvals, steering-meeting follow-ups)
 with 11 seeded demo records, so the file isn't empty on first open. It's meant as a working
 reference, not the point of the template — see [Building Your Own Tool](Building-Your-Own-Tool)
 for swapping it for your own domain.
+
+![The settings page](https://raw.githubusercontent.com/m-dohmen/openToolbox/main/docs/screenshots/settings.png)
 
 ## Try the core loop
 

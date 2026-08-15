@@ -13,6 +13,20 @@ This page shows that workflow with real examples. Everything else in this wiki �
 AI assistant feature, security details, how to develop openToolbox itself — is reference material
 for *after* you've built something, linked at the bottom.
 
+## See it first
+
+[**Open the live demo**](https://m-dohmen.github.io/openToolbox/demo/) — a project portfolio with two
+linked record types, built from `examples/portfolio.domain.js`. Or download
+[`docs/demo/index.html`](https://github.com/m-dohmen/openToolbox/blob/main/docs/demo/index.html) and
+double-click it; same file, no server either way.
+
+[![The list view](https://raw.githubusercontent.com/m-dohmen/openToolbox/main/docs/screenshots/list.png)](https://m-dohmen.github.io/openToolbox/demo/)
+
+[![The dashboard](https://raw.githubusercontent.com/m-dohmen/openToolbox/main/docs/screenshots/dashboard.png)](https://m-dohmen.github.io/openToolbox/demo/)
+
+Everything above comes out of one file, `src/domain.js` — the table columns, the filters that count,
+the calculated columns, the dashboard tiles, and the instructions the AI assistant gets.
+
 ## The workflow, in one sentence
 
 > Say what you want tracked. The agent asks a handful of clarifying questions, writes one file
@@ -133,6 +147,7 @@ ship it off by default: [the usage counter](Security-and-Encryption#the-usage-co
 - [Building Your Own Tool](Building-Your-Own-Tool) — the full `SCHEMA` shape, reference-style
 - [Getting Data In](Getting-Data-In) — CSV import with column mapping, and the alternatives
 - [Dashboards and Printing](Dashboards-and-Printing) — tiles over the data, and the PDF that ends up in the appendix
+- [Example Prompts, Versions and the Change Log](Example-Prompts-Versions-and-Change-Log) — how the file explains itself
 - [Getting Started](Getting-Started) — clone/build/run it yourself, try the core loop by hand
 - [AI Assistant](AI-Assistant) — how the optional chat/proposal feature works, if you turn it on
 - [Interface Languages](Interface-Languages) — the English/German toggle, adding a third language

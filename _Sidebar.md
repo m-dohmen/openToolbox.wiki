@@ -5,6 +5,7 @@
 - [Building Your Own Tool](Building-Your-Own-Tool)
 - [Getting Data In](Getting-Data-In)
 - [Dashboards and Printing](Dashboards-and-Printing)
+- [Prompts, Versions, Change Log](Example-Prompts-Versions-and-Change-Log)
 
 **Reference**
 - [AI Assistant](AI-Assistant)

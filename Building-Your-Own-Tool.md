@@ -54,8 +54,37 @@ Notes on the less obvious fields:
   rejected and reported in the proposal review, not silently coerced — so keep `values` accurate;
   it's also what gets sent to the model as the allowed set.
 - **`facets`** must be `enum`-type fields; they become the sidebar filter groups with live counts.
-- **`totalField`** must be a `number`-type field; it drives the "Open effort in days"-style tile in
-  the overview and is excluded from the total once `isDone(r)` is true.
+- **`totalField`** must be a `number`-type (or `computed`) field; it drives the "Open effort in
+  days"-style tile in the overview and is excluded from the total once `isDone(r)` is true.
+
+## Calculated fields
+
+Anything derived from other fields should be a `computed` field rather than a number the user
+maintains by hand and forgets to update:
+
+```js
+{ key: 'score', label: 'Risk score', type: 'computed', compute: (r) => r.likelihood * r.impact }
+```
+
+`compute(record)` runs on every render. **The value is never written into the record** — that's the
+whole point: a stored derivation is wrong the moment one of its inputs changes, and nothing tells
+you. The test suite asserts that a saved file contains no trace of a computed field's key.
+
+Everywhere else it behaves like a normal field:
+
+| Works | Doesn't |
+| --- | --- |
+| table column, with numeric alignment | `facets` (those must be `enum`) |
+| sorting (numerically, if it returns numbers) | editing in the form — shown read-only |
+| `search` | being set by the AI — described as read-only, rejected by name |
+| `totalField`, CSV export, AI context | CSV import — not offered as a mapping target |
+
+A `compute` that throws yields an empty cell rather than breaking the table — the function comes
+from `domain.js` and is as trusted as `isDone`/`isOverdue`, but a typo shouldn't take the app down.
+
+Typical uses in consulting tools: a risk score (`likelihood × impact`), days remaining until a
+deadline, percentage complete, budget variance. The shipped demo has one — *Days left*, counting
+down to the due date and going negative once it lapses.
 
 ## A complete worked example
 

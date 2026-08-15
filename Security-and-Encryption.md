@@ -59,16 +59,44 @@ passphrase in that case is friction without benefit. The hint tells you the trad
 - **No multi-user access control, ever.** See [Limits and Troubleshooting](Limits-and-Troubleshooting)
   for what "one machine, one file" actually means in practice.
 
+## The usage counter
+
+A built file makes exactly one network request of its own accord: on open it sends a GET to the
+endpoint in **Settings → Security → Counting endpoint**, carrying the *kind* of tool it is
+(`SCHEMA.singular`, e.g. `action item`). Nothing else — no records, no field contents, no file
+name, no title, nothing anyone typed into it.
+
+It is **on by default**, and three things make that defensible rather than sneaky:
+
+- **The endpoint is a visible, editable setting**, preset to the counter of whoever built the
+  template. Point it at your own, or clear the field so nothing is counted. The setting travels
+  with the file, so copies you hand on count where *you* decided.
+- **It's a labelled switch in Settings**, sitting right under encryption, with the destination URL
+  written out next to it — not a hidden pixel you'd have to find in a network log.
+- **The path is deliberately not the file name.** `fileStem` is end-user editable and in practice
+  carries client names (`kunde-xy-risikoregister`); sending that to a third party would leak
+  something belonging to the file's *recipient*, so the tool kind is sent instead.
+
+Turn it off, leave the AI integration off, and the file opens **no** network connection at all.
+The test suite asserts exactly this: a saved file with the counter switched off makes zero outbound
+requests of any kind.
+
+For an air-gapped machine or a client that reviews every connection, `analytics: false` in
+`DEFAULT_SETTINGS` (`src/app.jsx`) ships the tool with it already off.
+
 ## If you're auditing this for a regulated environment
 
 The properties worth pointing a security reviewer at:
 
-- No network access at all unless the AI integration is explicitly turned on (verifiable: open dev
-  tools, watch the network tab, there's nothing there with AI off).
-- No telemetry, no analytics, no external asset loading of any kind — the built file is fully
-  self-contained; `npm run build`'s CI check fails the build if it finds an external `<script src=`
-  or `<link href="http`.
+- **Exactly two possible outbound destinations, both visible in Settings and both switchable off**:
+  the usage counter (above) and the AI endpoint. There is no third, and no hidden secondary
+  destination behind either.
+- With both switched off, **no network access at all** — verifiable by opening dev tools and
+  watching the network tab, and asserted by the automated test suite on every build.
+- **No external asset loading of any kind.** The built file is fully self-contained; the CI check
+  in `.github/workflows/build.yml` fails the build if it finds an external `<script src=` or
+  `<link href="http`.
+- **One place to audit each network call.** The counter lives alone in `src/lib/count.js`, the AI
+  client in `src/lib/ai.js` — both small enough to read in full in a few minutes.
 - Source is readable end-to-end — nothing obfuscated or minified beyond standard build minification,
   and the source repository is the same code that produces the shipped file.
-- The AI integration, when turned on, sends data to exactly one endpoint: whatever's configured in
-  Settings. There's no hidden secondary destination.

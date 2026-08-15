@@ -1,8 +1,12 @@
 # AI Assistant
 
-Switched off by default. While off, the application opens **no network connection at all** — there
-is no second way out, no telemetry, nothing phoning home. Turning it on is an explicit, visible
-choice in Settings.
+Switched off by default. While off, the AI integration opens **no network connection at all** —
+there is no second way out and no hidden fallback destination. Turning it on is an explicit,
+visible choice in Settings.
+
+The one other thing that reaches the network is the
+[usage counter](Security-and-Encryption#the-usage-counter), which is on by default and likewise a
+visible switch. Turn both off and the file is completely silent.
 
 ## What it's for
 

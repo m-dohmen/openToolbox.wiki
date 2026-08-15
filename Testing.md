@@ -10,7 +10,7 @@ because a good chunk of what needs testing (File System Access API availability,
 behaviour, actual save-dialog interception) only shows up against a real browser engine.
 
 - **`test/smoke.mjs`** — the single-entity path, against the already-built `dist/index.html`.
-  Around 35 assertions across roughly two dozen scenarios.
+  Around 40 assertions across roughly two dozen scenarios.
 - **`test/multi-entity.mjs`** — the `ENTITIES`/reference-field path (see
   [Building Your Own Tool](Building-Your-Own-Tool#multiple-entities-and-relationships)). It builds
   `examples/suppliers-certificates.domain.js` into its own `dist-multi-entity/` — swapping
@@ -59,6 +59,11 @@ behaviour, actual save-dialog interception) only shows up against a real browser
   date in the wrong format. Asserts that exactly the four valid rows land, that all three
   objections are named with their line numbers, and that the hand-assigned column actually arrives
   in the imported record.
+- **The usage counter** ([details](Security-and-Encryption#the-usage-counter)) in all three of its
+  states, by intercepting the request in the browser: preset (fires once, and the assertion checks
+  the file name is *not* in the URL), pointed at a different endpoint and saved (the new endpoint
+  travels with the file), and switched off and saved — where the assertion is that the reopened
+  file makes zero outbound requests of any kind, not merely zero counting requests.
 - Screenshots at several points (light, dark, settings, drawer, mobile viewport, CSV mapping and
   result) for a quick visual spot-check, saved to `test/.out/` (gitignored).
 

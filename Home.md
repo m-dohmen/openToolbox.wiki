@@ -123,6 +123,11 @@ awkwardly bending a table-and-filters UI into something it was never meant to be
   column-mapping step — so the agent builds the shape, and you load the real records afterwards.
   See [Getting Data In](Getting-Data-In).
 
+One thing to know before you pass a built file to a client: it counts its own opens, sending the
+*kind* of tool it is (never your data or file name) to an endpoint that is a visible, editable
+setting — preset to the template author's, changeable to yours, or clearable. Details and how to
+ship it off by default: [the usage counter](Security-and-Encryption#the-usage-counter).
+
 ## Want to go deeper?
 
 - [Building Your Own Tool](Building-Your-Own-Tool) — the full `SCHEMA` shape, reference-style

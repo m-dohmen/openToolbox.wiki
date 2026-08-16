@@ -60,18 +60,52 @@ It's also:
   request, consistent with the single-file/no-network rule
 - the header image at the top of the project's [README](https://github.com/m-dohmen/openToolbox#readme)
 
-## Links in the shipped UI
+## The dark bar at the top
 
-Two small, intentional links live in the interface:
+The bar above the header carries the file name, the record count, the save state — and two things
+you set yourself.
 
-- The **watermark** (bottom-right corner) links to the [GitHub repository](https://github.com/m-dohmen/openToolbox),
-  opening in a new tab.
-- The **copyright line** in the Settings footer links "M. Dohmen" to the maintainer's
-  [LinkedIn profile](https://www.linkedin.com/in/michael-dohmen-cloud/).
+**Settings → Application → Header line** replaces the text after the file name. Left empty it shows
+the translated standard line ("application and data in a single file"), which follows the interface
+language; fill it in and your text wins in every language. It is a good spot for the client, the
+department, or a classification: `Muster GmbH · internal`.
 
-Both are ordinary `<a>` links you're free to remove or change if you're shipping a rebranded fork —
-nothing about them is required for the app to function, and neither makes a network request on its
-own (they're just links; nothing loads until someone clicks).
+**Settings → Application → Links in the header** puts up to five icons on the right of the bar,
+immediately left of the save button, each opening in a new tab. Every entry is three things: an SVG
+icon (upload, or leave it empty for a neutral chain link), a URL, and a label that becomes both the
+tooltip and the accessible name — write one, an icon-only link without a name is unusable with a
+screen reader.
+
+A fresh build ships one entry pointing at the openToolbox repository. **Replace it when you deliver
+a tool**, the same way you replace the copyright notice: what belongs there is whatever sits next to
+*their* tool — the client's Confluence space, a ticket board, the folder on the intranet where the
+file officially lives. To preset it, edit `links` in `DEFAULT_SETTINGS` (`src/app.jsx`):
+
+```js
+links: [
+  { icon: '<svg viewBox="0 0 16 16">…</svg>', url: 'https://intranet.example/qm', label: 'QM handbook' },
+]
+```
+
+Both halves are checked, because these travel with the file to people who did not build it. Icons
+run through the same sanitiser as the logo. URLs are rendered only for `http`, `https` and
+`mailto` — a missing scheme is completed to `https`, so `intranet.example/qm` works as typed, while
+a `javascript:` or `data:` address is dropped without display rather than written into an `href`.
+The same check runs when a configuration file is imported, so a config someone sends you cannot
+smuggle either one in.
+
+## Other links in the shipped UI
+
+Two more links live in the interface and are worth knowing about when rebranding:
+
+- The **watermark** in the bottom-right corner links to the
+  [GitHub repository](https://github.com/m-dohmen/openToolbox), opening in a new tab. It is one
+  switch away from hidden in Settings → Appearance.
+- The **settings footer** shows your own copyright notice — free text with an optional link, see
+  [Prompts, Versions, Change Log](Example-Prompts-Versions-and-Change-Log) — above a fixed
+  `based on openToolbox · Apache License 2.0` line that stays.
+
+None of them makes a network request on its own; nothing loads until someone clicks.
 
 ## Exporting and reusing a configuration
 

@@ -86,6 +86,45 @@ Typical uses in consulting tools: a risk score (`likelihood × impact`), days re
 deadline, percentage complete, budget variance. The shipped demo has one — *Days left*, counting
 down to the due date and going negative once it lapses.
 
+## Validation rules
+
+A field type check looks at one value at a time. It cannot see that *an item in progress needs an
+owner*, or that *the planned end must not be before the start* — those need two fields at once, and
+they live in `rules` on the schema:
+
+```js
+rules: [
+  {
+    when: (r) => r.status === 'done',       // optional; without it the rule always applies
+    require: ['cost'],                      // shorthand: these fields must be filled
+    check: (r) => Number(r.cost) > 0,       // optional predicate; true means fine
+    fields: ['cost'],                       // which fields to flag; defaults to `require`
+    message: 'A closed item needs its actual cost.',
+  },
+]
+```
+
+![A rule refusing a save](https://raw.githubusercontent.com/m-dohmen/openToolbox/main/docs/screenshots/validation.png)
+
+**The point is that it runs in exactly one place.** The edit form, the CSV import and anything the
+AI proposes all go through the same check, so a rule written once holds on all three paths instead
+of being retrofitted in three. In the form the objection appears under the offending field and the
+save is refused; an offending import row is skipped and named in the result list; the model is
+handed the `message` as a constraint up front and gets it back as the reason if it ignores it.
+
+Four details that matter in practice:
+
+- **`required: true` on a field is enforced**, and produces the only message that comes from the
+  interface translation rather than from you.
+- **A numeric `0` counts as filled.** Only empty string, `null` and `undefined` are missing — a cost
+  of zero is usually a real answer, not a gap.
+- **`message` is your text, in your language**, exactly like the field labels.
+- **The save button stays enabled** and reveals every objection when clicked. A greyed-out button
+  with no explanation is the worse dead end, and a fresh form is not red before anyone has typed.
+
+Write rules for what a reviewer would otherwise catch by eye. Do not restate type checks — `enum`,
+`date` and `number` are already enforced, and duplicating them only creates two places to be wrong.
+
 ## A complete worked example
 
 `examples/risk-register.domain.js` in the repo is a full, working alternative domain (a risk

@@ -27,6 +27,36 @@ double-click it; same file, no server either way.
 Everything above comes out of one file, `src/domain.js` — the table columns, the filters that count,
 the calculated columns, the dashboard tiles, and the instructions the AI assistant gets.
 
+## Skip the first step: install the skill
+
+The prompt below works as it stands — paste the repository URL and the agent takes it from there.
+But `AGENTS.md` only starts helping once the agent is *inside* the repository, and "find the repo
+first" is the step people actually stumble over.
+
+The skill in [`plugin/`](https://github.com/m-dohmen/openToolbox/tree/main/plugin) removes it.
+Installed once, you describe the tool you want in any directory and the agent fetches the template
+itself, runs the interview, builds and hands over.
+
+**Claude Code:**
+
+```bash
+claude plugin marketplace add m-dohmen/openToolbox
+claude plugin install opentoolbox@opentoolbox
+```
+
+**Codex** reads the very same `SKILL.md` — it has no marketplace, so copy the directory:
+
+```bash
+git clone --depth 1 https://github.com/m-dohmen/openToolbox /tmp/opentoolbox
+mkdir -p ~/.codex/skills
+cp -R /tmp/opentoolbox/plugin/skills/opentoolbox-tool ~/.codex/skills/
+```
+
+Codex's slash commands are a fixed set and cannot be extended, so the skill is reached through
+`/skills` or fires on its own when what you describe matches it.
+
+Nothing here is required. The skill is a shortcut; every example on this page works without it.
+
 ## The workflow, in one sentence
 
 > Say what you want tracked. The agent asks a handful of clarifying questions, writes one file

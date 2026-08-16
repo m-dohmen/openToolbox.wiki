@@ -3,17 +3,20 @@
 ## What openToolbox is not
 
 - **Not a multi-user system.** No accounts, no roles, no server-side access control — because
-  there's no server. Two people editing "the same" file independently produce two divergent truths;
-  reconciling them is a manual, out-of-band exercise (compare, merge by hand, or agree on one
-  editor at a time).
+  there's no server. Two people editing "the same" file independently still produce two divergent
+  truths. What exists since v0.4.0 is a way to reconcile them *afterwards*: **Merge a file** reads
+  a second copy and lets you take changes record by record — see
+  [Getting Data In](Getting-Data-In#merging-a-copy-that-came-back). That is reconciliation after
+  the fact, not shared editing.
 - **Not a database with a query language.** Filtering, sorting and search are all in-memory
   operations over whatever's in the payload; there's no indexing strategy to reason about beyond
   "how many records fit comfortably in a browser tab."
 - **Not a shape-shifter.** It's a records-with-fields tool: list, filters, a form. A calculator, a
   canvas, a diagram editor, or a wizard doesn't fit the shape — see
   [Building Your Own Tool](Building-Your-Own-Tool) for what to do instead.
-- **Not a real-time collaboration tool.** There's no shared state, no live cursors, no conflict
-  resolution — each file is a single, self-contained snapshot.
+- **Not a real-time collaboration tool.** There's no shared state and no live cursors — each file
+  is a single, self-contained snapshot. Conflicts are resolved by a human in the merge dialog when
+  the copies come back, never automatically while people type.
 
 ## Limits worth knowing before they surprise you
 

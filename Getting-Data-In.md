@@ -81,3 +81,36 @@ better tool: no token cost, no model in the loop, no round of review.
 **XLSX directly.** Reading it needs a parser library big enough to be felt in a file that has to
 stay small and travel by mail. Excel exports CSV in two clicks, and that path is fully supported —
 including the German-locale defaults that usually break naive CSV readers.
+
+
+## Merging a copy that came back
+
+CSV import brings in rows from a spreadsheet. This brings back **a copy of the tool itself** — the
+case where you mailed the file to five departments and five files came back.
+
+**Merge a file** in the sidebar, or Settings → Data. Pick the returned `.html` (or a JSON export of
+it) and the dialog compares it with what you have, record by record.
+
+![Merging a returned copy](https://raw.githubusercontent.com/m-dohmen/openToolbox/main/docs/screenshots/merge.png)
+
+Three groups, each with checkboxes and a select-all:
+
+| Group | What it means |
+| --- | --- |
+| **not in this file** | The other side created it. Preselected. |
+| **with different values** | Same id, different content — listed field by field, old struck through, new in bold. Preselected. |
+| **missing in the other file** | You have it, they don't. **Not** preselected. |
+
+That last default is the one worth understanding. A record missing from the other copy looks exactly
+the same whether they deleted it or their copy is simply older than yours — and only one of those
+two readings destroys data. So the box starts empty and the dialog says why.
+
+Everything works off the schema and the identifiers, which has two consequences:
+
+- It is for **two copies of the same tool**. A record type the reading file does not know is named
+  and skipped rather than guessed at.
+- **An encrypted counterpart asks for its own passphrase.** Two files, two secrets; the passphrase
+  of the file you have open is no help for the one you are reading.
+
+Merging changes the working set. The file still has to be saved afterwards — the amber dot tells you
+so, same as any other change.

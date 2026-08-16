@@ -15,10 +15,30 @@ for *after* you've built something, linked at the bottom.
 
 ## See it first
 
-[**Open the live demo**](https://m-dohmen.github.io/openToolbox/demo/) — a project portfolio with two
-linked record types, built from `examples/portfolio.domain.js`. Or download
-[`docs/demo/index.html`](https://github.com/m-dohmen/openToolbox/blob/main/docs/demo/index.html) and
-double-click it; same file, no server either way.
+[**Six live demos**](https://m-dohmen.github.io/openToolbox/demos/) — the same framework as six
+different tools. Each is one HTML file: download it, double-click it, no server either way.
+
+They exist because a generic tool explains itself badly. "Records with fields" describes everything
+and convinces nobody. Somebody who recognises their own situation in one of these has already made
+the transfer.
+
+| Demo | The problem it takes on | Shape |
+| --- | --- | --- |
+| [Project portfolio](https://m-dohmen.github.io/openToolbox/demos/portfolio/) | Engagements, milestones, budget variance | 2 record types, money |
+| [Verpackungsregister](https://m-dohmen.github.io/openToolbox/demos/ppwr-packaging/) | EU packaging regulation from Aug 2026 — the data sits with your suppliers, not with you | 2 record types, attachments |
+| [Verarbeitungsverzeichnis](https://m-dohmen.github.io/openToolbox/demos/gdpr-processing/) | GDPR Art. 30 — everyone knows the duty, twelve people hold the answers | intake mode, enum-heavy |
+| [Prüfbuch Betriebsmittel](https://m-dohmen.github.io/openToolbox/demos/equipment-testing/) | Recurring equipment tests, and the date nobody can find after an accident | dates and intervals |
+| [Sanierung](https://m-dohmen.github.io/openToolbox/demos/renovation-quotes/) | Three quotes per trade, and where the budget actually stands | 2 record types, money |
+| [Klassenfahrt](https://m-dohmen.github.io/openToolbox/demos/school-trip/) | 28 forms out, 19 back, and the sheet nobody may see | states not numbers |
+
+All data in them is invented. They illustrate the structure of such tools — they are not legal
+advice and not proof of anyone's compliance.
+
+The source of each is one file under
+[`examples/`](https://github.com/m-dohmen/openToolbox/tree/main/examples). Copying the closest one
+over `src/domain.js` is usually faster than writing a schema from a blank file.
+
+The screenshots below are from the project portfolio.
 
 [![The list view](https://raw.githubusercontent.com/m-dohmen/openToolbox/main/docs/screenshots/list.png)](https://m-dohmen.github.io/openToolbox/demo/)
 

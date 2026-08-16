@@ -125,11 +125,27 @@ Four details that matter in practice:
 Write rules for what a reviewer would otherwise catch by eye. Do not restate type checks — `enum`,
 `date` and `number` are already enforced, and duplicating them only creates two places to be wrong.
 
-## A complete worked example
+## Seven complete worked examples
 
-`examples/risk-register.domain.js` in the repo is a full, working alternative domain (a risk
-register instead of action items) — copy it over `src/domain.js` and rebuild to watch the entire
-app change: different columns, different filters, different enum values, different seed data.
+`examples/` holds seven full domains, each published as a
+[live demo](https://m-dohmen.github.io/openToolbox/demos/). Copying the closest one over
+`src/domain.js` and rebuilding is usually faster than writing a schema from a blank file — and it
+shows you the whole app change at once: different columns, filters, enum values, seed data.
+
+| File | Shape worth stealing |
+| --- | --- |
+| `risk-register.domain.js` | The plainest single-entity domain. Start here if nothing else fits. |
+| `portfolio.domain.js` | Two record types, a reference, money, a dashboard. |
+| `suppliers-certificates.domain.js` | Two record types, minimal — the reference mechanics alone. |
+| `ppwr-packaging.domain.js` | Computed fields that aggregate a *child* entity; rules that force a source for every estimate. |
+| `gdpr-processing.domain.js` | Almost no numbers — enums and free text. Built for `mode: 'intake'`. |
+| `equipment-testing.domain.js` | Everything derived from dates: due date from interval, days left, the red flag. |
+| `renovation-quotes.domain.js` | Money across two entities; the awarded sum is read from the accepted quote, never typed. |
+| `school-trip.domain.js` | States rather than numbers, and a domain that argues for encryption. |
+
+Adding one of your own: write the domain into `examples/`, add an entry to `scripts/demos.mjs`
+(colours, start page, a sentence on the problem it takes on), then `npm run build:demo`. It lands
+under `docs/demos/<slug>/` and in the overview page, and `test/demos.mjs` starts checking it.
 
 ## Multiple entities and relationships
 

@@ -46,6 +46,36 @@ are legitimate cases where a file only needs protection against casual, accident
 e.g. it already lives on a managed, access-controlled corporate drive — and forcing a long
 passphrase in that case is friction without benefit. The hint tells you the trade-off; you decide.
 
+## Locking the settings against accidental change
+
+A separate feature with a separate purpose, and it is important not to confuse the two: encryption
+keeps data from being *read*; the settings lock keeps a settings page from being *fiddled with*.
+
+![The settings page with the protection switched on](https://raw.githubusercontent.com/m-dohmen/openToolbox/main/docs/screenshots/settings-locked.png)
+
+**Settings → Security → Protect settings** asks for a word and disables every control on that page.
+The fields stay visible with their values readable — the message is "not now", not "none of your
+business" — and the same word enables them again for the current session. Reopening the file locks
+them again, so the protection does not quietly disappear after the author's first save.
+
+Use it whenever a finished tool goes to someone who only enters data. Their settings page contains
+colours, an AI endpoint, a counting endpoint, a file name — none of which they need, all of which a
+stray click carries forward into every subsequent save.
+
+**It is a guard against slips, not a security boundary.** The same sentence that governs everything
+else on this page applies: whoever holds the file holds the code, and the lock entry can be removed
+from the payload with a text editor. It is a lid over a switch. If something genuinely must not be
+read, that is what the encryption above is for.
+
+The word is not a password either. `src/lib/lock.js` stores a salted SHA-256 digest — not to
+strengthen the guard, but so that no password sits in plain text in a file that gets passed around,
+because people reuse words. The input field shows it openly on purpose: nobody should put a real
+password behind a lid, and `123` is a perfectly good choice. There is no complexity rule and no
+attempt to imply one.
+
+To ship a tool already protected, set it once through the settings page and save; `lock` in
+`DEFAULT_SETTINGS` holds either `null` or the `{ salt, hash }` pair.
+
 ## Weak points worth knowing, honestly
 
 - **Whoever holds the file holds the code.** This is a client-only app; there's no way to hide
@@ -58,6 +88,9 @@ passphrase in that case is friction without benefit. The hint tells you the trad
   than failing silently — "open the file in a current Chrome or Edge" instead of a broken dialog.
 - **No multi-user access control, ever.** See [Limits and Troubleshooting](Limits-and-Troubleshooting)
   for what "one machine, one file" actually means in practice.
+- **The settings lock is not access control.** It is described above as what it is: a guard against
+  accidental change that a text editor defeats. Do not present it to a security reviewer as
+  anything else.
 
 ## The usage counter
 

@@ -227,6 +227,10 @@ Deliver `dist/index.html`, renamed to something meaningful. Worth telling whoeve
 - `Ctrl`/`Cmd`+`S` or the Save button writes a **new** HTML file containing the data
 - nothing is auto-saved; the amber dot in the top bar means unsaved changes
 - many mail gateways strip `.html` attachments — send it zipped
+- if they only enter data, lock the settings page first: Settings → Security → *Protect settings*
+  asks for a word and disables every control there, so a stray click on a colour or an endpoint
+  can't ride along into the next save. It guards against slips, not against people — see
+  [Security and Encryption](Security-and-Encryption#locking-the-settings-against-accidental-change).
 
 ## Rules that are not negotiable
 

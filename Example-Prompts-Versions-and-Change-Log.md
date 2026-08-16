@@ -36,6 +36,10 @@ from the actual data. **Switch them off before handover.** One toggle in Setting
 `examplePrompts: false` in `DEFAULT_SETTINGS` to ship them off from the start. `AGENTS.md` tells
 agents to make that call rather than leaving it to the recipient.
 
+While you're at that handover step, the same reasoning applies to the settings page itself: if the
+recipient only enters data, lock it — Settings → Security → *Protect settings*, described under
+[Security and Encryption](Security-and-Encryption#locking-the-settings-against-accidental-change).
+
 ## Version numbers
 
 Free text in Settings → Application: `1.4`, `2026-Q3`, `final for steering committee`. Whatever the

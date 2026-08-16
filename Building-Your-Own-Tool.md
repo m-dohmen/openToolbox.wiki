@@ -208,6 +208,38 @@ nine certificates, one relationship. Copy it over `src/domain.js` and rebuild to
 tabs, the reference dropdown and the clickable chips in action. `test/multi-entity.mjs` is the
 automated version of the same walkthrough — see [Testing](Testing).
 
+## Attachments
+
+`type: 'attachment'` stores an uploaded file in the record itself — base64 in the payload, travelling
+with the file like everything else.
+
+```js
+{ key: 'evidence', label: 'Evidence', short: 'File', type: 'attachment' }
+```
+
+**The budget is part of the feature, not a safety rail bolted on afterwards.** Attachments break the
+one promise this whole shape rests on — a file you can send by email. Without a hard limit the third
+scan turns a 200 KB tool into a 30 MB attachment no gateway will pass, and nobody finds out until it
+bounces.
+
+- A meter in the dark bar shows used-of-limit, amber past 85 %.
+- `attachmentBudgetMb` in `DEFAULT_SETTINGS` (5 MB by default, Settings → Data) is enforced **when
+  the record is applied**, with the numbers in the message. One file is capped at 4 MB regardless.
+
+Three things attachments deliberately do not do:
+
+| | |
+| --- | --- |
+| **Never reach the AI** | The model sees the file name. One embedded PDF as base64 would exceed the whole context window, and the raw bytes are no use to it. |
+| **Never land in the CSV** | The export carries the name, not the content. |
+| **Never get rendered** | The stored MIME type is only handed to the download. Name and type are both reduced to a conservative pattern on upload, and downloads go through a blob with `download` rather than navigation — the file gets passed around. |
+
+`coerceField` rejects an attachment write by name, so neither the AI nor a CSV import can put one
+in. A file comes through the file dialog or not at all.
+
+Use them where the tool is *about* evidence — audit findings, certificates, invoices. Adding one
+"just in case" is an invitation to make the file unsendable.
+
 ## Guided entry
 
 The list and the edit form assume the person knows the tool. Someone who receives the file in order

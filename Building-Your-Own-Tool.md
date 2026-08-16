@@ -208,6 +208,64 @@ nine certificates, one relationship. Copy it over `src/domain.js` and rebuild to
 tabs, the reference dropdown and the clickable chips in action. `test/multi-entity.mjs` is the
 automated version of the same walkthrough — see [Testing](Testing).
 
+## Guided entry
+
+The list and the edit form assume the person knows the tool. Someone who receives the file in order
+to report *one* thing should not have to sort out a table, a sidebar and seventeen fields first. A
+`WIZARD` export gives them a sequence of short steps instead — and like the dashboard, the view does
+not exist without the export.
+
+```js
+export const WIZARD = {
+  title: 'Report an action item',
+  intro: 'Four short steps. Nothing is written until the last one.',
+  steps: [
+    { id: 'what', label: 'What', fields: ['title', 'area', 'note'] },
+    { id: 'who', label: 'Who and when', fields: ['owner', 'due', 'status'] },
+    { id: 'bulk', label: 'Several at once', type: 'csv',
+      when: (drafts) => Boolean(drafts.records.title) },
+    { id: 'check', label: 'Check', type: 'review' },
+  ],
+  done: { message: 'Thank you — that is recorded.', allowAnother: true },
+}
+```
+
+![The guided entry wizard](https://raw.githubusercontent.com/m-dohmen/openToolbox/main/docs/screenshots/wizard.png)
+
+Four step types, which is all it takes generically:
+
+| Type | What it does |
+| --- | --- |
+| `fields` | A subset of the schema fields, rendered by the same machinery as the edit form — including the validation rules. A step only reports objections about fields it actually shows. |
+| `csv` | The existing import as a step, for bulk entry. |
+| `review` | A summary generated from the schema. Nothing to configure. |
+| *(closing screen)* | Built from `done`. `allowAnother: false` ends the run for good. |
+
+`when(drafts)` hides a step that does not apply. `drafts` is keyed by entity, so with one record
+type it is `drafts.records`.
+
+Two decisions are worth knowing, because they are what make this more than a long form:
+
+- **The CSV step feeds the same run.** Rows are held and created together with the draft at the very
+  end. Walk away in step three and nothing was written — which is the whole reason a wizard is
+  safer to hand to a stranger than an edit form.
+- **Drafts get their ids at the start of the run**, and the reference dropdowns are given the drafts
+  alongside the saved records. That is what lets a step carrying `entity: 'certificates'` point at
+  the supplier drafted two steps earlier. One run creates both, correctly linked.
+
+### Intake mode
+
+`mode: 'intake'` in `DEFAULT_SETTINGS`, or Settings → Application → *Opens as*, opens the file
+straight into the wizard and hides the list, the entity tabs and the "New …" button. The same file
+becomes a form you send out: the recipient fills it in, saves, mails it back.
+
+Set it when their job is to report, not to browse. Leave it on `workbench` when they also need to
+see and edit what is already there. Without a `WIZARD` export the switch does nothing.
+
+Pairs naturally with the [settings lock](Security-and-Encryption#locking-the-settings-against-accidental-change)
+and with `examplePrompts: false` — together they turn the template into something you can hand to
+someone who has never seen it.
+
 ## Showing the data, not just listing it
 
 A `DASHBOARD` export adds a second view with stat, bar and donut tiles, drawn without a charting

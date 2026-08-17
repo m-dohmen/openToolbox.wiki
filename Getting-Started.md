@@ -30,13 +30,16 @@ for swapping it for your own domain.
 ## Try the core loop
 
 1. Click **New action item**, fill in a title, hit **Apply**.
-2. Click **Save** (or `Ctrl`/`Cmd`+`S`). Depending on your browser:
+2. Made a mistake? `Ctrl`/`Cmd`+`Z` undoes it, `Ctrl`/`Cmd`+`Y` redoes it — same two actions as the
+   undo/redo buttons in the file bar. It's session-only history, not written to the file; see
+   [Limits and Troubleshooting](Limits-and-Troubleshooting#limits-worth-knowing-before-they-surprise-you).
+3. Click **Save** (or `Ctrl`/`Cmd`+`S`). Depending on your browser:
    - **Chromium** (Chrome, Edge): a native "Save As" dialog appears once; every save after that
      writes straight back to the same file, no dialog.
    - **Firefox / Safari**: it goes to your Downloads folder.
-3. Close the tab, reopen the saved file. Your record is still there — it's now baked into the
+4. Close the tab, reopen the saved file. Your record is still there — it's now baked into the
    file's payload block, not stored anywhere else.
-4. Open **Settings** (gear icon) and look around: color scheme, row density, language, colours,
+5. Open **Settings** (gear icon) and look around: color scheme, row density, language, colours,
    branding, encryption, AI integration, CSV/JSON export and import, configuration export.
 
 ## Try encryption

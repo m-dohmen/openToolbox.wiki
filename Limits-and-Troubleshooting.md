@@ -20,9 +20,12 @@
 
 ## Limits worth knowing before they surprise you
 
-- **Not saved means lost.** There is no autosave — without a target file to write to, there
-  cannot be one. The amber dot in the file bar and a tab-close confirmation prompt are the only
-  safety net. `Ctrl`/`Cmd`+`S` saves.
+- **Not saved means lost — beyond the current session.** There is no autosave — without a target
+  file to write to, there cannot be one. Within the open tab, undo/redo (`Ctrl`/`Cmd`+`Z` and
+  `Ctrl`/`Cmd`+`Y`, or the two buttons in the file bar) covers the last 50 changes; the amber dot
+  in the file bar and a tab-close confirmation prompt are the safety net for everything past that.
+  The history is session-only — it lives in the tab's memory, not in the data block, so it survives
+  a save but not reopening the file. `Ctrl`/`Cmd`+`S` saves.
 - **One machine, one file, at a time.** If you need the *appearance* of shared state, the pattern
   is: one person edits, saves, hands the file to the next person — not simultaneous editing.
 - **Mail gateways strip `.html` attachments** more often than not, treating them as a phishing risk

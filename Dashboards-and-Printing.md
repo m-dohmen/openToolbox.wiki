@@ -80,6 +80,43 @@ to a different entity than the one currently open, so "sometimes filtered, somet
 unpredictable. If you want the numbers for a subset, express that subset as the tile's `filter`,
 where it is visible in the schema rather than dependent on what someone last clicked.
 
+## Due dates
+
+The most common reason anyone opens one of these tools at all is to see what's late. `dueDate` on a
+schema, set to a field key, turns that into a widget at the top of the dashboard:
+
+```js
+export const SCHEMA = {
+  // …
+  dueDate: 'review',   // a plain `date` field, or a `computed` one — same as `totalField`
+}
+```
+
+Unlike the tiles above, **this needs no `DASHBOARD` export.** Fälligkeitssteuerung is common enough
+on its own that it shouldn't wait on someone also having built stat tiles — the widget appears the
+moment any entity declares `dueDate`, with or without a dashboard otherwise. A domain that never
+mentions it sees exactly its previous dashboard, unchanged.
+
+Three groups, and an empty one simply doesn't render:
+
+| Group | Range |
+| --- | --- |
+| Overdue | before today |
+| This week | Monday through Sunday of the current local calendar week |
+| Next 30 days | the 30 days after that Sunday |
+
+The boundaries are fixed in this version, not a setting — one more knob is one more thing to explain
+to a recipient who only wants to know what's late. A record where `isDone(record)` is true is
+excluded from every group; finished work isn't due, and flagging it red would train people to ignore
+the flag. Comparisons run on **local calendar dates**, parsed from the field's ISO string — not on
+the UTC instant `new Date('2026-08-20')` would give you, which lands on the previous day everywhere
+west of Greenwich and would put the wrong item in the wrong bucket without ever throwing an error.
+
+With [multiple entities](Building-Your-Own-Tool#multiple-entities-and-relationships), the widget
+aggregates across every entity that declares `dueDate` — an overdue milestone and an overdue action
+item can show up in the same list. Clicking an entry switches to that record's entity and opens it,
+the same navigation a reference chip uses.
+
 ## Printing
 
 Both views carry a print stylesheet, so `Ctrl`/`Cmd`+`P` gives a usable PDF with no export step —

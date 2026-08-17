@@ -35,6 +35,7 @@ export const SCHEMA = {
   facets: ['likelihood', 'category'],   // enum fields that become sidebar filters
   search: ['id', 'name', 'owner'],      // fields the search box looks at
   totalField: 'impact',                 // number summed in the overview, or null
+  dueDate: null,                        // date field tracked by the dashboard widget, or null
   fields: [
     { key: 'name', label: 'Risk', type: 'text', required: true },
     { key: 'category', label: 'Category', type: 'enum', values: ['Operational', 'Legal', 'IT'] },
@@ -56,6 +57,9 @@ Notes on the less obvious fields:
 - **`facets`** must be `enum`-type fields; they become the sidebar filter groups with live counts.
 - **`totalField`** must be a `number`-type (or `computed`) field; it drives the "Open effort in
   days"-style tile in the overview and is excluded from the total once `isDone(r)` is true.
+- **`dueDate`** names a `date` (or `computed`) field and puts it on the dashboard's due-date widget —
+  no `DASHBOARD` export needed. See [Dashboards and Printing](Dashboards-and-Printing#due-dates) for
+  the grouping rules.
 
 ## Calculated fields
 

@@ -85,8 +85,10 @@ A couple of things use the raw locale code directly, not just translated strings
 
 - **Date formatting** in the file bar (`saved: …`) uses `toLocaleString` with `en-US` or `de-DE`
   depending on the selected locale, so timestamps read naturally in either language.
-- **Table sorting** uses `localeCompare` with the current locale, so alphabetical sort respects
-  German collation (umlauts sorting where a German speaker expects them) when German is selected.
+- **Table sorting** compares text and enums with `localeCompare` in the current locale, so
+  alphabetical sort respects German collation (umlauts sorting where a German speaker expects
+  them) when German is selected; numbers and dates have type-specific orders of their own — see
+  [Sorting](Sorting).
 
 ## Accessibility
 

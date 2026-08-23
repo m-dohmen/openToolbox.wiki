@@ -6,6 +6,10 @@ does not remember its direction once you have moved on; switching to another col
 fresh at ascending. While a column sorts, its heading carries an arrow and announces the direction
 as `ascending`/`descending` for screen readers.
 
+One thing to know upfront: when the file opens, every list already stands sorted ascending by its
+first column — that is the house default, not the data block. The third click therefore lands on
+the raw data-block order, which can look different from what you saw when you opened the file.
+
 ## What compares against what
 
 The comparison follows the field type, not the characters on screen:

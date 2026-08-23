@@ -22,6 +22,12 @@ It finds what you can see, not what is stored:
 The tab counts ignore the field filters on purpose: the search answers *where does this stand
 across everything*, the filters narrow the list you are looking at.
 
+![Global search and field filters](https://raw.githubusercontent.com/m-dohmen/openToolbox/main/docs/screenshots/search.png)
+
+One frame with the whole mechanism at work: a term that finds its matches in two entities, two
+field filters narrowing the list to two rows, and above the table the chips that carry each
+filter — with *clear all* next to them.
+
 ## Field filters
 
 Below the facet groups the sidebar gains a **Filters** section — one control per field worth

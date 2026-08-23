@@ -5,6 +5,7 @@
 - [Building Your Own Tool](Building-Your-Own-Tool)
 - [Getting Data In](Getting-Data-In)
 - [Searching and Filtering](Searching-and-Filtering)
+- [Bulk Editing](Bulk-Editing)
 - [Dashboards and Printing](Dashboards-and-Printing)
 - [Prompts, Versions, Change Log](Example-Prompts-Versions-and-Change-Log)
 

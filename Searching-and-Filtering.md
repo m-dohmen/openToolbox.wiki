@@ -67,3 +67,8 @@ Reload the file and search, filters and facet picks are gone. That is not an omi
 Switching entity tabs clears facets, field filters and sort for that entity — they are per-schema,
 and carrying them between different fields would mean nothing. The global search stays up across
 tabs, because it runs across entities and the hit counts on the tabs live on it.
+
+One more thing lives by the same rule: a [multi-select](Bulk-Editing) for bulk actions. It also
+clears on tab switch and reload — and note that narrowing the list with a filter narrows what
+"select all visible" and the next bulk action can reach. That is deliberate: no mass change may
+reach rows nobody is looking at.

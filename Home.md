@@ -120,7 +120,6 @@ export const SCHEMA = {
   titleField: 'vendor',
   list: ['vendor', 'type', 'expiry', 'owner'],
   facets: ['type'],
-  search: ['id', 'vendor', 'owner'],
   totalField: null,
   fields: [
     { key: 'vendor', label: 'Vendor', type: 'text', required: true },

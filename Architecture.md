@@ -15,6 +15,7 @@ src/lib/payload.js      read and write the embedded data block
 src/lib/crypto.js       PBKDF2 + AES-GCM
 src/lib/ai.js           endpoint client, dialect negotiation, context building
 src/lib/actions.js      validation and application of AI-proposed changes
+src/lib/search.js       global search and per-field filters over the lists
 src/lib/svg.js          logo sanitiser
 src/lib/color.js        palette derivation and contrast check
 test/smoke.mjs          end-to-end test against a real headless browser

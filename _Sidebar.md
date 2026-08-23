@@ -4,6 +4,7 @@
 - [Getting Started](Getting-Started)
 - [Building Your Own Tool](Building-Your-Own-Tool)
 - [Getting Data In](Getting-Data-In)
+- [Searching and Filtering](Searching-and-Filtering)
 - [Dashboards and Printing](Dashboards-and-Printing)
 - [Prompts, Versions, Change Log](Example-Prompts-Versions-and-Change-Log)
 

@@ -33,7 +33,6 @@ export const SCHEMA = {
   subField: 'category',        // second line under the title, or null
   list: ['name', 'owner', 'review', 'likelihood', 'impact'],   // table columns, in order
   facets: ['likelihood', 'category'],   // enum fields that become sidebar filters
-  search: ['id', 'name', 'owner'],      // fields the search box looks at
   totalField: 'impact',                 // number summed in the overview, or null
   dueDate: null,                        // date field tracked by the dashboard widget, or null
   fields: [
@@ -55,6 +54,8 @@ Notes on the less obvious fields:
   rejected and reported in the proposal review, not silently coerced — so keep `values` accurate;
   it's also what gets sent to the model as the allowed set.
 - **`facets`** must be `enum`-type fields; they become the sidebar filter groups with live counts.
+  A field listed here stays a quick filter and does not get a second entry in the typed filter
+  section — see [Searching and Filtering](Searching-and-Filtering#field-filters).
 - **`totalField`** must be a `number`-type (or `computed`) field; it drives the "Open effort in
   days"-style tile in the overview and is excluded from the total once `isDone(r)` is true.
 - **`dueDate`** names a `date` (or `computed`) field and puts it on the dashboard's due-date widget —
@@ -80,7 +81,7 @@ Everywhere else it behaves like a normal field:
 | --- | --- |
 | table column, with numeric alignment | `facets` (those must be `enum`) |
 | sorting (numerically, if it returns numbers) | editing in the form — shown read-only |
-| `search` | being set by the AI — described as read-only, rejected by name |
+| searching — every field is searched | being set by the AI — described as read-only, rejected by name |
 | `totalField`, CSV export, AI context | CSV import — not offered as a mapping target |
 
 A `compute` that throws yields an empty cell rather than breaking the table — the function comes
@@ -210,8 +211,11 @@ A field with `type: 'reference'` and `entity: '<key>'` points at another entity:
 ### What changes in the UI once there's more than one entity
 
 A row of tabs appears above the list (hidden entirely for single-entity tools, so nothing changes
-visually for the common case). Switching tabs resets the search box, filters and sort — they're
-per-schema, and carrying them over between entities with different fields wouldn't mean anything.
+visually for the common case). Switching tabs resets that entity's facets, field filters and sort —
+they're per-schema, and carrying them over between entities with different fields wouldn't mean
+anything. The global search stays up: it runs across every entity, and the hit counts on the tabs
+live on it. Both are covered in detail in
+[Searching and Filtering](Searching-and-Filtering).
 
 ### What doesn't change
 

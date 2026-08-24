@@ -132,7 +132,7 @@ export const SCHEMA = {
 }
 export const isOverdue = (r) => r.expiry && r.expiry < new Date().toISOString().slice(0, 10)
 export const isDone = () => false   // no "done" concept for this tool
-// … uid(), emptyRecord(), seed() with 8–12 realistic demo certificates, formatDate()
+// … uid(), emptyRecord(), seed() with realistic demo certificates, formatDate()
 ```
 
 …runs `npm install && npm run build`, and delivers `dist/index.html` — renamed to something like

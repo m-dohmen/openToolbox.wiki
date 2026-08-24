@@ -17,7 +17,7 @@ validation of what it proposes back — is generic and reads its shape from a si
 | `SCHEMA` | Field definitions plus presentation hints (see below) |
 | `uid()` | Generates a record id. Use a readable prefix (`A-` for action items, `R-` for risks, …) |
 | `emptyRecord()` | A blank record with sensible defaults, used when the user clicks "New …" |
-| `seed()` | 8–12 realistic demo records so the file isn't empty on first open |
+| `seed()` | Realistic demo records so the file isn't empty on first open — around a dozen for a single record type; multi-entity domains seed every entity |
 | `isDone(r)` | Record no longer counts towards the open total in the overview tile |
 | `isOverdue(r)` | Record is flagged in red in the table. Return `false` if the concept doesn't apply to your domain |
 | `formatDate(s)` | ISO date string (`YYYY-MM-DD`) to a display string |
@@ -135,10 +135,13 @@ Four details that matter in practice:
 Write rules for what a reviewer would otherwise catch by eye. Do not restate type checks — `enum`,
 `date` and `number` are already enforced, and duplicating them only creates two places to be wrong.
 
-## Seven complete worked examples
+## Eight complete worked examples
 
-`examples/` holds seven full domains, each published as a
-[live demo](https://m-dohmen.github.io/openToolbox/demos/). Copying the closest one over
+`examples/` holds eight full domains; six of them are published as
+[live demos](https://m-dohmen.github.io/openToolbox/demos/). The other two — `risk-register` and
+`suppliers-certificates` — ship as examples without a demo: the first is the plainest starting
+point, the second exists to show the reference mechanics alone and doubles as the build fixture for
+the multi-entity test. Copying the closest one over
 `src/domain.js` and rebuilding is usually faster than writing a schema from a blank file — and it
 shows you the whole app change at once: different columns, filters, enum values, seed data.
 

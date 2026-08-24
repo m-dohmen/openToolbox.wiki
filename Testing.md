@@ -5,12 +5,16 @@ npx playwright install chromium   # first time only, downloads a browser
 npm test
 ```
 
-`npm test` runs two suites, both driving a **real headless Chromium** — not a jsdom simulation —
-because a good chunk of what needs testing (File System Access API availability, `file://` origin
-behaviour, actual save-dialog interception) only shows up against a real browser engine.
+`npm test` runs four suites. Three of them drive a **real headless Chromium** — not a jsdom
+simulation — because a good chunk of what needs testing (File System Access API availability,
+`file://` origin behaviour, actual save-dialog interception) only shows up against a real browser
+engine; the fourth is pure Node.
 
+- **`test/prompts-metrics.mjs`** — pure Node, no browser: checks that the metric section of the
+  generated build prompt describes every declared metric, so an agent reading only the prompt builds
+  the same tiles the demo shows.
 - **`test/smoke.mjs`** — the single-entity path, against the already-built `dist/index.html`.
-  Around 65 assertions across roughly two dozen scenarios.
+  Around 300 assertions across roughly a hundred scenarios.
 - **`test/multi-entity.mjs`** — the `ENTITIES`/reference-field path (see
   [Building Your Own Tool](Building-Your-Own-Tool#multiple-entities-and-relationships)). It builds
   `examples/suppliers-certificates.domain.js` into its own `dist-multi-entity/` — swapping
@@ -19,7 +23,10 @@ behaviour, actual save-dialog interception) only shows up against a real browser
   dropdown in the edit form, the resolved-title chip and click-to-navigate in the table, the delete
   guard against a still-referenced record, CSV export resolving a reference to a name instead of a
   raw id, and an AI-proposed action that creates a record in one entity by naming a related record
-  in another by its title text rather than its id.
+  in another by its title text rather than its id. Around 60 assertions.
+- **`test/demos.mjs`** — opens every built demo once and checks the few things that must always
+  hold: it renders without console errors, has records, computed fields produce values, and the
+  configured accent colour arrives. The examples are the part of the repository that rots silently.
 
 ## What gets exercised
 

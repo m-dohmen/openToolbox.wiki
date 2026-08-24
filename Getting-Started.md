@@ -10,7 +10,7 @@ npm run build     # → dist/index.html
 ```
 
 Open `dist/index.html` in a browser. That's the whole thing — no dev server, no `npm start`, no
-port to remember. The build takes well under a second and produces a single ~90–120 KB file
+port to remember. The build takes well under a second and produces a single ~240 KB file
 (size varies a bit with which features — logo, translations — end up inlined).
 
 ## Or skip the build and just look

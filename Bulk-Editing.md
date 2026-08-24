@@ -34,6 +34,13 @@ actions:
 - **Delete selected**, always behind a confirmation naming the count — see below.
 - **Clear selection** empties the bar away again.
 
+![Bulk selection and the action bar](https://raw.githubusercontent.com/m-dohmen/openToolbox/main/docs/screenshots/bulk.png)
+
+One frame with the whole mechanism at work: three rows selected — one click, then a Shift-click
+that takes the row in between — the tinted rows showing what the next action will hit, the header
+checkbox in its mixed state, and above the table the bar with the count, the field and value
+dropdowns for the enum, and the three actions.
+
 ## One action, one undo step
 
 Every bulk action runs through the same write path as a single edit — type checks, schema rules

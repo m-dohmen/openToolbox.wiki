@@ -5,10 +5,10 @@ npx playwright install chromium   # first time only, downloads a browser
 npm test
 ```
 
-`npm test` runs six suites. Three of them drive a **real headless Chromium** — not a jsdom
+`npm test` runs eight suites. Three of them drive a **real headless Chromium** — not a jsdom
 simulation — because a good chunk of what needs testing (File System Access API availability,
 `file://` origin behaviour, actual save-dialog interception) only shows up against a real browser
-engine; the other three are pure Node.
+engine; the other five are pure Node.
 
 - **`test/prompts-metrics.mjs`** — pure Node, no browser: checks that the metric section of the
   generated build prompt describes every declared metric, so an agent reading only the prompt builds
@@ -18,6 +18,10 @@ engine; the other three are pure Node.
 - **`test/timezone.mjs`** — pure Node: freezes the clock at two instants and reruns the due-date
   logic in child processes with shifted timezones — a due date follows the local calendar day,
   whether that day lies ahead of or behind the UTC date.
+- **`test/domain-swap-crash.mjs`** — pure Node: crashes the fixture swap behind the extra builds
+  mid-run, once softly (`SIGTERM` — still restores the original in its dying moments) and once hard
+  (`SIGKILL` — no handler can arrive, so the mutation stays stranded), then asserts that a follow-up
+  swap repairs `src/domain.js` instead of adopting the stranded mutation as its own.
 - **`test/smoke.mjs`** — the single-entity path, against the already-built `dist/index.html`.
   Around 300 assertions across roughly a hundred scenarios.
 - **`test/multi-entity.mjs`** — the `ENTITIES`/reference-field path (see
@@ -32,6 +36,9 @@ engine; the other three are pure Node.
 - **`test/demos.mjs`** — opens every built demo once and checks the few things that must always
   hold: it renders without console errors, has records, computed fields produce values, and the
   configured accent colour arrives. The examples are the part of the repository that rots silently.
+- **`test/timezone-examples.mjs`** — pure Node: the same clock freeze as `test/timezone.mjs` above,
+  run over all eight example domains under `examples/` — seed dates, remaining-day fields and
+  overdue boundaries follow the local calendar day there too.
 
 ## What gets exercised
 

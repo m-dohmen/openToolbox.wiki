@@ -35,6 +35,7 @@ export const SCHEMA = {
   facets: ['likelihood', 'category'],   // enum fields that become sidebar filters
   totalField: 'impact',                 // number summed in the overview, or null
   dueDate: null,                        // date field tracked by the dashboard widget, or null
+  metrics: [],                          // metric tiles for the dashboard, see below
   fields: [
     { key: 'name', label: 'Risk', type: 'text', required: true },
     { key: 'category', label: 'Category', type: 'enum', values: ['Operational', 'Legal', 'IT'] },
@@ -61,6 +62,10 @@ Notes on the less obvious fields:
 - **`dueDate`** names a `date` (or `computed`) field and puts it on the dashboard's due-date widget —
   no `DASHBOARD` export needed. See [Dashboards and Printing](Dashboards-and-Printing#due-dates) for
   the grouping rules.
+- **`metrics`** declares the dashboard's metric tiles — a closed catalog of `count`, `sum(field)`
+  and `avg(field)`, computed at render and never stored. A declaration alone unlocks the dashboard
+  view; see [Dashboards and Printing](Dashboards-and-Printing#metric-tiles) for the catalog and the
+  rejection behavior.
 
 ## Calculated fields
 

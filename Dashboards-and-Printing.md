@@ -117,6 +117,63 @@ aggregates across every entity that declares `dueDate` — an overdue milestone 
 item can show up in the same list. Clicking an entry switches to that record's entity and opens it,
 the same navigation a reference chip uses.
 
+## Metric tiles
+
+The numbers a steering committee asks first — how many records are there, what do they weigh in
+total, what is the average score — should not have to be counted by hand or recomputed in a
+spreadsheet. A schema declares them directly with a `metrics` list; each entry becomes a tile at
+the top of the dashboard, above every other widget:
+
+```js
+export const SCHEMA = {
+  // …
+  metrics: [
+    { op: 'count', filter: (r) => !isDone(r), label: 'Open risks' },
+    { op: 'sum',   field: 'impact', label: 'Total impact', caption: 'across all risks' },
+    { op: 'avg',   field: 'impact' },   // default label: "Ø Impact score"
+  ],
+}
+```
+
+Like `dueDate`, **a declaration alone unlocks the dashboard view** — no `DASHBOARD` export needed.
+A domain without any `metrics` sees exactly its previous dashboard.
+
+### The catalog is closed
+
+Exactly three operations exist, and each declaration is one of them:
+
+| Operation | Shows | Notes |
+| --- | --- | --- |
+| `count` | number of records | optional `filter(record)`, same semantics as the stat tiles |
+| `sum(field)` | total of one numeric field | the field must be `number` (or `computed`) |
+| `avg(field)` | mean of one numeric field | fixed at two decimal places |
+
+There is deliberately no fourth form — no expression string, nothing that gets evaluated. The file
+is passed around by hand, and a declaration that could carry code would make every recipient of it
+an executor. New shapes join the catalog in the framework or they don't exist.
+
+Details worth knowing:
+
+- **Labels fall back sensibly.** Without a label, `count` carries the entity's plural and
+  `sum`/`avg` prefix the field's label (`Σ`, `Ø`). `caption` is free text.
+- **Computed at render, never stored.** Values are calculated locally over the entity's *full*
+  record set — nothing enters the records or the embedded data block, the same posture as
+  [calculated fields](Building-Your-Own-Tool#calculated-fields).
+- **Formatting follows the interface language.** Integers stay integers, the decimal separator is
+  localized (`9.08` in English, `9,08` in German), and the average of an empty set renders as a
+  dash rather than an invented zero.
+- **Clicking a tile jumps to that entity's list** — keyboard included. In this version
+  *unfiltered*: pre-filtering waits until search and filtering can carry it, so a tile never
+  implies a narrower count than the one it actually performs.
+
+### Rejected declarations are named, not hidden
+
+An invalid declaration — an unknown operation, a missing field, a non-numeric target for `sum` or
+`avg` — is not silently skipped. It shows up as its own rejection tile between the valid ones,
+with the reason in the interface language, while the valid declarations keep working. A metric
+that quietly switches itself off gets noticed only when somebody misses the number; naming the
+rejection turns that from a silent data loss into a visible typo.
+
 ## Printing
 
 Both views carry a print stylesheet, so `Ctrl`/`Cmd`+`P` gives a usable PDF with no export step —

@@ -5,14 +5,19 @@ npx playwright install chromium   # first time only, downloads a browser
 npm test
 ```
 
-`npm test` runs four suites. Three of them drive a **real headless Chromium** — not a jsdom
+`npm test` runs six suites. Three of them drive a **real headless Chromium** — not a jsdom
 simulation — because a good chunk of what needs testing (File System Access API availability,
 `file://` origin behaviour, actual save-dialog interception) only shows up against a real browser
-engine; the fourth is pure Node.
+engine; the other three are pure Node.
 
 - **`test/prompts-metrics.mjs`** — pure Node, no browser: checks that the metric section of the
   generated build prompt describes every declared metric, so an agent reading only the prompt builds
   the same tiles the demo shows.
+- **`test/actions-delete-guard.mjs`** — pure Node: the reference guard holds on every delete path,
+  including an AI-proposed deletion naming a record that another entity still references.
+- **`test/timezone.mjs`** — pure Node: freezes the clock at two instants and reruns the due-date
+  logic in child processes with shifted timezones — a due date follows the local calendar day,
+  whether that day lies ahead of or behind the UTC date.
 - **`test/smoke.mjs`** — the single-entity path, against the already-built `dist/index.html`.
   Around 300 assertions across roughly a hundred scenarios.
 - **`test/multi-entity.mjs`** — the `ENTITIES`/reference-field path (see

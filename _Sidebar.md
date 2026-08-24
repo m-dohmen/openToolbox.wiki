@@ -6,6 +6,7 @@
 - [Getting Data In](Getting-Data-In)
 - [Searching and Filtering](Searching-and-Filtering)
 - [Sorting](Sorting)
+- [Duplicating Records](Duplicating-Records)
 - [Bulk Editing](Bulk-Editing)
 - [Dashboards and Printing](Dashboards-and-Printing)
 - [Prompts, Versions, Change Log](Example-Prompts-Versions-and-Change-Log)

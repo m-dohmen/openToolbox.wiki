@@ -104,7 +104,37 @@ break silently three commits later, because nobody clicks through a single-file 
 
 `.github/workflows/build.yml` runs on every push and pull request: `npm ci`, `npm run build`, a
 sanity check that the built file is large enough to have actually inlined its script (a build that
-silently produces a ~9 KB file is a known failure mode — see [Limits and Troubleshooting](Limits-and-Troubleshooting))
-and contains no external `<script src=` or `<link href="http`, then the full Playwright suite.
+silently produces a ~9 KB file is a known failure mode — see [Limits and Troubleshooting](Limits-and-Troubleshooting)),
+then the full Playwright suite, plus a closedness gate over everything that gets published:
+
+```bash
+node scripts/check-self-contained.mjs dist/index.html docs/demo docs/demos
+```
+
+The script fails on any reference a renderer would fetch by itself — external `<script src=`,
+`<link href=`, `<img>`/`<image>`, `<iframe>`/media, `<use href>`, `srcset`, CSS `@import` and CSS
+`url(//…)`/`url(https://…)`. Plain `<a href="https://…">` links stay allowed (they are content,
+not loads), and the check deliberately does not match the bundle's own `new URL("https://…")`
+calls, which carry the usage counter. It replaced an earlier two-pattern grep that let external
+images and CSS imports through.
+
 `.github/workflows/pages.yml` publishes the built file as a live demo on GitHub Pages on pushes to
-`main`.
+`main` — but only from a commit that builds cleanly: its `deploy` job carries `needs: build` with
+an internal build job running the same build, demo build, closedness check and demos-freshness
+check. A red main is no longer published; before this gate existed, Pages deployed independently
+of any workflow outcome.
+
+### Branch protection status
+
+The ruleset on `main` enforces "changes via PR", but **required status checks are not yet set** —
+that needs repository admin rights. Until it lands, "CI green before merge" rests on process
+discipline (the agents' prompts) rather than on GitHub. The pending settings, once admin access is
+available:
+
+1. Ruleset `main` → add rule **Require status checks to pass**: contexts `build` and `demo`.
+2. Optionally enable the **merge queue** afterwards — it merges only into a re-tested main state,
+   closing the remaining gap where the squashed combination of several PRs is first seen by CI
+   *after* landing. Required checks are a prerequisite for the queue.
+3. Residual risk, documented until decided otherwise: all commits and merges carry one shared
+   GitHub identity, so "nobody merges their own PR" cannot be verified from GitHub metadata alone;
+   it remains a discipline rule backed by review evidence in the tracker.

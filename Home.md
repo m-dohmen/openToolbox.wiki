@@ -216,6 +216,9 @@ different, much smaller audience:
 - [Testing](Testing) — what the smoke test covers
 - [Limits and Troubleshooting](Limits-and-Troubleshooting) — known failure modes
 - [Contributing](Contributing) — ground rules for changes to the framework
+- [CHANGELOG.md](https://github.com/m-dohmen/openToolbox/blob/main/CHANGELOG.md) — release-by-release
+  history of what changed in openToolbox itself (the in-file change log is a different thing, see
+  the [Prompts, Versions, Change Log](Example-Prompts-Versions-and-Change-Log#the-project-changelog--what-changed-in-opentoolbox-itself) page)
 
 ## License
 

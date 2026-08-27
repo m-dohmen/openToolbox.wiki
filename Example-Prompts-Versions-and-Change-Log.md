@@ -96,3 +96,12 @@ the dialog is pure friction.
 Like every other setting, these live in the saved payload. A file you configure and hand on keeps
 your choices — prompts hidden, log recording, version set — for whoever opens it next. There is no
 separate configuration to distribute, and no server that could disagree with the file.
+
+## The project changelog — what changed in openToolbox itself
+
+That is the *in-file* change log. For the *project-level* history — what changed in which version
+of openToolbox — see [`CHANGELOG.md`](https://github.com/m-dohmen/openToolbox/blob/main/CHANGELOG.md)
+in the repo root, alongside the
+[GitHub releases](https://github.com/m-dohmen/openToolbox/releases). The in-file log answers "what
+did this file do", the project changelog answers "what did openToolbox do". They are different
+questions; the saved file should not be the only place that records them.

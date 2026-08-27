@@ -61,7 +61,7 @@ same way it follows a stored field's declared type.
 ## Numbers in the dashboard
 
 A computed field whose `compute` returns a number stands in for a real `number` field in the
-closed [`metrics` catalog](Building-Your-Own-Tool#metric-tiles) — `sum(field)` and `avg(field)`
+closed [`metrics` catalog](Dashboards-and-Printing#metric-tiles) — `sum(field)` and `avg(field)`
 both accept it, exactly the way `totalField` already accepts one. Invalid metric declarations
 are rejected by name in the toast, the same as for stored fields; there is no silent fallback.
 
@@ -99,7 +99,7 @@ on every project.
 ## What this is not
 
 A `computed` field is **per-record** and **per-render**. It does not aggregate across records
-itself — that is what [`metrics`](Building-Your-Own-Tool#metric-tiles) is for. It does not chain
+itself — that is what [`metrics`](Dashboards-and-Printing#metric-tiles) is for. It does not chain
 across records, it does not subscribe to other entities' changes, and it does not write back
 into a stored field. If you need any of those, the answer is one more line in `domain.js`, not a
 new field type.

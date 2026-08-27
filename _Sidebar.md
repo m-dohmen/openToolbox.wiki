@@ -8,6 +8,7 @@
 - [Sorting](Sorting)
 - [Duplicating Records](Duplicating-Records)
 - [Bulk Editing](Bulk-Editing)
+- [Handing Out a Read-Only Copy](Handing-Out-a-Read-Only-Copy)
 - [Dashboards and Printing](Dashboards-and-Printing)
 - [Prompts, Versions, Change Log](Example-Prompts-Versions-and-Change-Log)
 

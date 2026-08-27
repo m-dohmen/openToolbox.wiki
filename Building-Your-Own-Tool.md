@@ -76,9 +76,10 @@ maintains by hand and forgets to update:
 { key: 'score', label: 'Risk score', type: 'computed', compute: (r) => r.likelihood * r.impact }
 ```
 
-`compute(record)` runs on every render. **The value is never written into the record** — that's the
-whole point: a stored derivation is wrong the moment one of its inputs changes, and nothing tells
-you. The test suite asserts that a saved file contains no trace of a computed field's key.
+`compute(record)` runs once per record per render pass and the result is memoised on the record
+for the lifetime of the page. **The value is never written into the record** — that's the whole
+point: a stored derivation is wrong the moment one of its inputs changes, and nothing tells you.
+The test suite asserts that a saved file contains no trace of a computed field's key.
 
 Everywhere else it behaves like a normal field:
 
@@ -89,8 +90,13 @@ Everywhere else it behaves like a normal field:
 | searching — every field is searched | being set by the AI — described as read-only, rejected by name |
 | `totalField`, CSV export, AI context | CSV import — not offered as a mapping target |
 
-A `compute` that throws yields an empty cell rather than breaking the table — the function comes
-from `domain.js` and is as trusted as `isDone`/`isOverdue`, but a typo shouldn't take the app down.
+A `compute` that throws yields an empty cell (rendered as a dash) rather than breaking the
+table — the function comes from `domain.js` and is as trusted as `isDone`/`isOverdue`, but a typo
+shouldn't take the app down. The console sees exactly one warning per unique combination of entity,
+field, record id and error message; the same combination does not warn twice.
+
+A computed field whose `compute` returns a number stands in for a real number field in the closed
+`sum(field)` / `avg(field)` metric catalog, exactly the way `totalField` already accepts one.
 
 Typical uses in consulting tools: a risk score (`likelihood × impact`), days remaining until a
 deadline, percentage complete, budget variance. The shipped demo has one — *Days left*, counting

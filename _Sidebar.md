@@ -6,6 +6,7 @@
 - [Getting Data In](Getting-Data-In)
 - [Searching and Filtering](Searching-and-Filtering)
 - [Sorting](Sorting)
+- [Saved Views](Saved-Views)
 - [Duplicating Records](Duplicating-Records)
 - [Bulk Editing](Bulk-Editing)
 - [Computed Fields](Computed-Felder)

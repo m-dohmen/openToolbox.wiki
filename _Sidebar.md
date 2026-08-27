@@ -8,6 +8,7 @@
 - [Sorting](Sorting)
 - [Duplicating Records](Duplicating-Records)
 - [Bulk Editing](Bulk-Editing)
+- [Computed Fields](Computed-Felder)
 - [Dashboards and Printing](Dashboards-and-Printing)
 - [Prompts, Versions, Change Log](Example-Prompts-Versions-and-Change-Log)
 

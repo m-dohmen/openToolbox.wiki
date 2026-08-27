@@ -90,4 +90,4 @@ views and the editor:
 The recurring Monday-morning question ("whose form is still missing?", "who has not paid?") is now
 two clicks and not thirty.
 
-![Saved views dropdown in the school trip demo](https://raw.githubusercontent.com/wiki/m-dohmen/openToolbox/school-trip-views.png)
+![Saved views dropdown in the school trip demo](https://raw.githubusercontent.com/m-dohmen/openToolbox/main/docs/screenshots/school-trip-views.png)

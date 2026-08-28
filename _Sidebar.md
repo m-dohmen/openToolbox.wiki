@@ -12,6 +12,7 @@
 - [Kanban Board](Kanban-Board)
 - [Computed Fields](Computed-Felder)
 - [Dashboards and Printing](Dashboards-and-Printing)
+- [Dashboard Diagrams](Dashboard-Diagramme)
 - [Prompts, Versions, Change Log](Example-Prompts-Versions-and-Change-Log)
 
 **Reference**

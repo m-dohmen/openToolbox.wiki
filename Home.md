@@ -198,6 +198,7 @@ ship it off by default: [the usage counter](Security-and-Encryption#the-usage-co
 - [Searching and Filtering](Searching-and-Filtering)
 - [Sorting](Sorting) — what compares against what, empty values, session scope
 - [Duplicating Records](Duplicating-Records) — copies of saved records, suffix, undo and change log
+- [Kanban Board](Kanban-Board) — opt-in `view.board` per entity, drag&drop with mouse/touch/keyboard, writes through the same path as the form
 - [Dashboards and Printing](Dashboards-and-Printing) — tiles over the data, and the PDF that ends up in the appendix
 - [Example Prompts, Versions and the Change Log](Example-Prompts-Versions-and-Change-Log) — how the file explains itself
 - [Getting Started](Getting-Started) — clone/build/run it yourself, try the core loop by hand

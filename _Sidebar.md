@@ -9,6 +9,7 @@
 - [Saved Views](Saved-Views)
 - [Duplicating Records](Duplicating-Records)
 - [Bulk Editing](Bulk-Editing)
+- [Kanban Board](Kanban-Board)
 - [Computed Fields](Computed-Felder)
 - [Dashboards and Printing](Dashboards-and-Printing)
 - [Prompts, Versions, Change Log](Example-Prompts-Versions-and-Change-Log)

@@ -5,10 +5,10 @@ npx playwright install chromium   # first time only, downloads a browser
 npm test
 ```
 
-`npm test` runs eight suites. Three of them drive a **real headless Chromium** — not a jsdom
+`npm test` runs twelve suites. Three of them drive a **real headless Chromium** — not a jsdom
 simulation — because a good chunk of what needs testing (File System Access API availability,
 `file://` origin behaviour, actual save-dialog interception) only shows up against a real browser
-engine; the other five are pure Node.
+engine; the other nine are pure Node.
 
 - **`test/prompts-metrics.mjs`** — pure Node, no browser: checks that the metric section of the
   generated build prompt describes every declared metric, so an agent reading only the prompt builds
@@ -22,6 +22,23 @@ engine; the other five are pure Node.
   mid-run, once softly (`SIGTERM` — still restores the original in its dying moments) and once hard
   (`SIGKILL` — no handler can arrive, so the mutation stays stranded), then asserts that a follow-up
   swap repairs `src/domain.js` instead of adopting the stranded mutation as its own.
+- **`test/views.mjs`** — pure Node: pins the merge logic behind saved views
+  (`normalizeView`, `sanitizeViews`, `mergeViewsWithDefaults` in `src/lib/views.js` /
+  `src/lib/merge.js`) — both the happy path and the conflict case where the saved form diverges
+  from the schema's current defaults.
+- **`test/board.mjs`** — pure Node: pins the Kanban-board helpers in `src/lib/board.js`
+  (`validateBoardConfig`, `groupByColumn`, `moveRecordInBoard`) without a browser — schema
+  validation, column ordering that follows the declared enum, empty columns staying visible, and
+  a record move that touches exactly the column field and nothing else.
+- **`test/charts.mjs`** — pure Node: pins the math behind the inline-SVG diagrams
+  (`niceScale`, `linePath`, `prepareBarRows`, `prepareDonutRows`, `prepareLinePoints`,
+  `validateChart`) so the renderer doesn't have to be started to know the diagrams are correct —
+  including the line series that skips gaps instead of bridging missing points.
+- **`test/changelog.mjs`** — pure Node: tests `scripts/check-changelog.mjs` against the four
+  acceptance criteria from OPEN-121 — `[Unreleased]` first and then strictly descending semver,
+  every version carries a link definition whose tag actually exists on `origin`, and no host outside
+  the allowlist (`github.com`, `keepachangelog.com`, `semver.org`). Synthetic fixtures; the real
+  file is validated by the CI job of the same name.
 - **`test/smoke.mjs`** — the single-entity path, against the already-built `dist/index.html`.
   Around 300 assertions across roughly a hundred scenarios.
 - **`test/multi-entity.mjs`** — the `ENTITIES`/reference-field path (see
@@ -136,6 +153,15 @@ The script fails on any reference a renderer would fetch by itself — external 
 not loads), and the check deliberately does not match the bundle's own `new URL("https://…")`
 calls, which carry the usage counter. It replaced an earlier two-pattern grep that let external
 images and CSS imports through.
+
+`.github/workflows/lint-changelog.yml` is the third gate, and it is **PR-only**: it triggers on
+`on: pull_request` with `paths: CHANGELOG.md`, so it only fires when the changelog actually
+changes. It runs `node scripts/check-changelog.mjs`, which enforces the
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format self-declared in `CHANGELOG.md`
+itself — section order with `[Unreleased]` first and then strictly descending semver, every
+version carrying a link definition whose tag exists on `origin`, and no host outside the allowlist
+(`github.com`, `keepachangelog.com`, `semver.org`). Violations can only enter via a PR (the GitHub
+Release workflow is what enforces the rules on `main`), so a push-only job would be redundant.
 
 `.github/workflows/pages.yml` publishes the built file as a live demo on GitHub Pages on pushes to
 `main` — but only from a commit that builds cleanly: its `deploy` job carries `needs: build` with
